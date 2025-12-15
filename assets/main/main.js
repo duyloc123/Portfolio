@@ -23,10 +23,25 @@ window.addEventListener("scroll", () => {
 })
 
 const menuActive = document.querySelectorAll('.menu__list a');
+const menuMobileActive = document.querySelectorAll('.menuMobile__list a');
 
 menuActive.forEach(menu => {
     menu.addEventListener('click',(e) => {
         menuActive.forEach(item => item.classList.remove("active"));
         e.target.classList.add("active");
     })
+})
+
+menuMobileActive.forEach(menuMobie => {
+    menuMobie.addEventListener('click',(e) => {
+        menuMobileActive.forEach(item => item.classList.remove("active"));
+        e.target.classList.add("active");
+    })
+})
+
+const handleMenuMobile = document.querySelector('.menu__mobile');
+
+handleMenuMobile.addEventListener("click",() => {
+    const activeMenu = document.querySelector('.nav__menuMobile');
+    activeMenu.classList.toggle('hidden');
 })

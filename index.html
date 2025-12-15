@@ -35,6 +35,24 @@
                     </li>
                 </ul>
             </div>
+            <!-- Layout mobile -->
+             <div class="menu__mobile hidden">
+                <i class="fa-solid fa-bars"></i>
+             </div>
+            <ul class="nav__menuMobile hidden">
+                <li class="menuMobile__list">
+                    <a href="#">Home</a>
+                </li>
+                <li class="menuMobile__list">
+                    <a href="#about">About</a>
+                </li>
+                <li class="menuMobile__list">
+                    <a href="#projects">Projects</a>
+                </li>
+                <li class="menuMobile__list">
+                    <a href="#contact">Contact</a>
+                </li>
+            </ul>
         </div>
     </header>
     <!-- Banner -->
@@ -74,12 +92,7 @@
             <div class="about--left">
                 <h2 class="about__title">About Me</h2>
                 <p class="about__context">
-                    I am a recent graduate in Information Technology with a strong focus
-                    on web development. I build websites using HTML, CSS, and
-                    JavaScript, and work with the ReactJS framework alongside
-                    TailwindCSS for modern, responsive UI design. On the backend, I
-                    develop applications using C# and SQL Server for database
-                    management.
+                    I am a recent graduate in Information Technology with a strong focus on web development. I build websites using HTML, CSS, and JavaScript, and work with the ReactJS framework alongside TailwindCSS for modern, responsive UI design. On the backend, I develop applications using C# and SQL Server for database management.
                 </p>
                 <button class="btn btn__contacts">Contact Me</button>
                 <p class="skill">
@@ -108,21 +121,21 @@
         <div class="projects">
             <h1 class="project__title">Projects</h1>
             <div class="project__list">
-                <div href="https://react-trello-app-lime.vercel.app/" class="project__1">
-                    <img src="./assets/image/TrelloAppClone.png" alt="" class="imageProject" id="imageProject" />
-                    <div class="project__infomation">
-                        <h3 class="project__header">Trello App Clone</h3>
-                        <p class="project__context">
-                            Create trello app clone, add, update, remove, read list,card,
-                            drag drop list, card
-                        </p>
-                        <div class="projectButton">
-                            <a href="https://react-trello-app-lime.vercel.app/" class="btn__viewProjects">View
-                                Project</a>
-                        </div>
-                    </div>
-                </div>
                 <div class="project__1">
+                        <img src="./assets/image/TrelloAppClone.png" alt="" class="imageProject" id="imageProject" />
+                        <div class="project__infomation">
+                            <h3 class="project__header">Trello App Clone</h3>
+                            <p class="project__context">
+                                Create trello app clone, add, update, remove, read list,card,
+                                drag drop list, card
+                            </p>
+                            <div class="projectButton">
+                                <a href="https://react-trello-app-lime.vercel.app/" class="btn__viewProjects">View
+                                    Project</a>
+                            </div>
+                        </div>
+                </div>
+                 <div class="project__1">
                     <img src="./assets/image/QuizApp.png" alt="" class="imageProject" />
                     <div class="project__infomation">
                         <h3 class="project__header">Quiz App</h3>
@@ -181,7 +194,7 @@
         </div>
     </div>
     <!-- Contact -->
-    <div class="container">
+    <div class="container" id="contact">
         <div class="contact" id="contact">
             <h1 class="contact__header">Contact Me</h1>
             <div class="contact__body">
@@ -216,7 +229,9 @@
                         <input type="email" class="inputEmail" placeholder="Email" required />
                         <textarea name="messenger" id="messenger" placeholder="Message"></textarea>
                         <div class="buttonSubmit">
-                            <button type="submit" class="btn btn__sendMessage">Send Message</button>
+                            <button type="submit" class="btn btn__sendMessage">
+                                Send Message
+                            </button>
                         </div>
                     </form>
                 </div>

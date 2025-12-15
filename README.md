@@ -1,3 +1,3 @@
 # Portfolio
 
-# Todo: Responsive
+# Todo: Responsive (Done)

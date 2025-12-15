@@ -9,6 +9,10 @@ body {
     font-family: "Roboto", sans-serif;
 }
 
+.menu__mobile, .nav__menuMobile {
+    display: none;
+}
+
 .header {
     width: 100%;
     height: 100px;
@@ -39,7 +43,8 @@ body {
     justify-content: space-between;
 }
 
-.header .header__nav .nav__menu li a {
+.header .header__nav .nav__menu li a,
+.nav__menuMobile .menuMobile__list a {
     color: black;
     text-decoration: none;
     margin-right: 20px;
@@ -48,7 +53,8 @@ body {
     position: relative;
 }
 
-.header .header__nav .nav__menu li a::after {
+.header .header__nav .nav__menu li a::after,
+.menuMobile__list a::after {
     content: "";
     width: 0;
     height: 2px;
@@ -66,7 +72,8 @@ body {
     width: 100%;
 }
 
-.header .header__nav .nav__menu li a.active::after {
+.header .header__nav .nav__menu li a.active::after,
+.menuMobile__list a.active::after {
     width: 100%;
 }
 
@@ -147,6 +154,7 @@ body {
     font-size: 16px;
     color: rgba(128, 128, 128, 0.74);
     text-align: justify;
+    line-height: 1.3;
     width: 80%;
     margin-bottom: 10px;
 }
@@ -269,6 +277,7 @@ body {
 .about__context {
     font-size: 18px;
     text-align: justify;
+    letter-spacing: 0.3px;
     line-height: 1.5;
     padding-top: 10px;
     padding-bottom: 15px;
@@ -318,7 +327,6 @@ body {
 }
 
 .list__tags {
-    height: 90px;
     padding-top: 30px;
     display: flex;
     flex-direction: row;
@@ -366,7 +374,7 @@ body {
 
 .project__list .project__1 {
     width: 400px;
-    height: 250px;
+    height: 280px;
     position: relative;
     border: 1px solid rgba(0, 0, 0, 0.16);
     border-radius: 10px;
@@ -378,12 +386,15 @@ body {
     width: 100%;
     height: 100%;
     border-radius: 10px;
-    /* filter: blur(25px); */
     transition: filter 0.5s ease-in;
 }
 
 .project__list .project__1 .imageProject.visible {
     filter: blur(25px);
+}
+
+.project__1 a {
+    text-decoration: none;
 }
 
 .project__infomation {
@@ -394,6 +405,9 @@ body {
     padding: 30px;
     opacity: 0;
     transition: opacity 0.5s ease-in;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .project__infomation .project__header {
@@ -511,10 +525,6 @@ body {
     color: rgb(0, 119, 255);
 }
 
-.contact__right {
-    width: 500px;;;
-}
-
 .contact__right form {
     display: flex;
     flex-direction: column;
@@ -606,4 +616,226 @@ body {
     rgba(87, 175, 199, 1) 50%,
     rgba(83, 163, 237, 1));
     color: white;
+}
+
+#projects, #contact {
+    animation: fadeUp 5s ease-in;
+    animation-timeline: view();
+    animation-range: entry 0%;
+}
+
+#about,.header,.banner {
+  animation: apper 0.8s linear forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes apper {
+    from {
+        opacity: 0;
+        scale: 0
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@media(min-width: 1441px) {
+    .header .header__nav .nav__menu li a {
+        font-size: 25px;
+    }
+    .header__title {
+        font-size: 35px;
+    }
+    .header__description, .about__context {
+        font-size: 20px;
+    }
+    .about__context {
+        font-size: 20px;
+    }
+    .contact__right {
+        width: 50%;
+    }
+    .banner__image {
+        background-position: right 35% bottom 45% !important;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 992px) {
+    .aboutAvatar {
+        align-self: flex-start;
+        margin-top: 20px;
+        height: 300px;
+    }
+    .banner__image {
+        background-position: -70px;
+    }
+}
+
+@media (min-width: 993px) {
+    .banner__image {
+        background-position: -70px;
+    }
+}
+
+@media (min-width: 577px) and (max-width: 768px) {
+    .header {
+        justify-content: space-between;
+    }
+    .nav__menuMobile {
+        display: block;
+    }
+    .banner__image {
+        display: none;
+    }
+    .banner__right {
+        position: unset;
+        margin-left: 20px;
+        padding-top: 20px;
+    }
+    .about {
+        flex-direction: column !important;
+    }
+    .about--left {
+        width: 100%;
+        padding-right: 20px;
+    }
+    .about--right {
+        display: none;
+    }
+    .project__list {
+        justify-content: center;
+    }
+    .contact__body {
+        flex-direction: column;
+    }
+    .header__nav {
+        display: none;
+    }
+    .menu__mobile {
+        display: block;
+        cursor: pointer;
+        margin-right: 20px;
+    }
+    .nav__menuMobile {
+        position: absolute;
+        padding: 30px;
+        background:
+        linear-gradient(white,white) padding-box,
+        linear-gradient(90deg,
+        rgba(42, 155, 98, 1) 0%,
+        rgba(87, 175, 199, 1) 50%,
+        rgba(83, 163, 237, 1)) border-box;
+        border: 2px solid transparent;
+        border-radius: 10px;
+        box-shadow: 0 0 15px gainsboro;
+        right: 15px;
+        top: 65px;
+        z-index: 1000;
+        opacity: 1;
+        transform: translateY(0);
+        transition: all 0.5s linear;
+    }
+    .nav__menuMobile .menuMobile__list {
+        padding: 10px 0;
+    }
+
+    .nav__menuMobile.hidden {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+}
+
+@media (max-width: 576px) {
+    .banner {
+        height: 100%;
+    }
+    .banner__right {
+        padding-bottom: 20px;
+    }
+    .header {
+        justify-content: space-between;
+    }
+    .nav__menuMobile {
+        display: block;
+    }
+    .banner__image {
+        display: none;
+    }
+    .banner__right {
+        position: unset;
+        margin-left: 20px;
+    }
+    .about {
+        flex-direction: column !important;
+    }
+    .header__description {
+        text-align: left;
+    }
+    .about__context {
+        text-align: left;
+    }
+    .about--left {
+        width: 100%;
+        padding-right: 20px;
+    }
+    .about--right {
+        display: none;
+    }
+    .project__list {
+        justify-content: center;
+    }
+    #projects, #contact {
+        animation: fadeUp 5s ease-in;
+        animation-timeline: view();
+        animation-range: entry 0%;
+    }
+    .contact__body {
+        flex-direction: column;
+    }
+    .header__nav {
+        display: none;
+    }
+    .menu__mobile {
+        display: block;
+        cursor: pointer;
+        margin-right: 20px;
+    }
+    .nav__menuMobile {
+        position: absolute;
+        padding: 30px;
+        background:
+        linear-gradient(white,white) padding-box,
+        linear-gradient(90deg,
+        rgba(42, 155, 98, 1) 0%,
+        rgba(87, 175, 199, 1) 50%,
+        rgba(83, 163, 237, 1)) border-box;
+        border: 2px solid transparent;
+        border-radius: 10px;
+        box-shadow: 0 0 15px gainsboro;
+        right: 15px;
+        top: 65px;
+        z-index: 1000;
+        opacity: 1;
+        transform: translateY(0);
+        transition: all 0.5s linear;
+    }
+    .nav__menuMobile .menuMobile__list {
+        padding: 10px 0;
+    }
+
+    .nav__menuMobile.hidden {
+        opacity: 0;
+        transform: translateY(50px);
+    }
 }
