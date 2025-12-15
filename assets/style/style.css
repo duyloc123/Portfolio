@@ -651,8 +651,11 @@ body {
 }
 
 @media(min-width: 1441px) {
+    .header__logo {
+        width: 250px;
+    }
     .header .header__nav .nav__menu li a {
-        font-size: 25px;
+        font-size: 20px;
     }
     .header__title {
         font-size: 35px;
