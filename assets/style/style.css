@@ -525,6 +525,10 @@ body {
     color: rgb(0, 119, 255);
 }
 
+.contact__right {
+    flex-basis: 60%;
+}
+
 .contact__right form {
     display: flex;
     flex-direction: column;
@@ -667,7 +671,7 @@ body {
         font-size: 20px;
     }
     .contact__right {
-        width: 50%;
+        flex-basis: 30%;
     }
     .banner__image {
         background-position: right 35% bottom 45% !important;
